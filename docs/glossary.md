@@ -4,8 +4,8 @@ title: Glossary
 seo_title: "Lipidology Glossary"
 description: "Definitions of the clinical lipidology terms used throughout The Sandusky Dyslipidemia Model."
 nav_order: 8
-version: "1.0.0"
-last_updated: "2026-03-30"
+version: "1.0.1"
+last_updated: "2026-12-20"
 ---
 
 # Glossary
@@ -60,7 +60,7 @@ Clinical terminology used throughout The Sandusky Dyslipidemia Model.
 : Chronic Kidney Disease Epidemiology Collaboration equation for estimating GFR from serum creatinine.
 
 **CVD (Cardiovascular Disease)**
-: Broad term encompassing ASCVD and heart failure. The PREVENT equations estimate total CVD risk.
+: Broad term encompassing ASCVD and heart failure. PREVENT-CVD estimates this combined outcome; lipid-lowering decisions use PREVENT-ASCVD.
 
 ## D
 
@@ -142,7 +142,7 @@ Clinical terminology used throughout The Sandusky Dyslipidemia Model.
 : Protein that promotes LDL receptor degradation. PCSK9 inhibitors (monoclonal antibodies: evolocumab, alirocumab; siRNA: inclisiran) reduce LDL-C by increasing LDL receptor recycling.
 
 **PREVENT (Predicting Risk of cardiovascular disease EVENTs)**
-: AHA risk prediction equations published in 2024 (Khan et al.) for estimating 10-year and 30-year total CVD risk.
+: AHA risk prediction equations published in 2024 (Khan et al.) for estimating 10-year and 30-year risk of ASCVD (PREVENT-ASCVD), total CVD including heart failure (PREVENT-CVD), and heart failure (PREVENT-HF).
 
 ## R
 

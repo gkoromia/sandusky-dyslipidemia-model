@@ -14,7 +14,7 @@ Release history of The Sandusky Dyslipidemia Model site, newest first. Each rele
 
 | Version | Date       | Description     |
 | :------ | :--------- | :-------------- |
-| 1.0.15  | 2026-12-20 | Latest in Lipidology updates |
+| 1.0.15  | 2026-12-20 | Latest in Lipidology updates; Risk Stratification, PREVENT Calculator and Glossary aligned with the 2026 ACC/AHA primary prevention guideline |
 | 1.0.14  | 2026-11-16 | Latest in Lipidology updates |
 | 1.0.13  | 2026-11-09 | Latest in Lipidology updates |
 | 1.0.12  | 2026-11-03 | Latest in Lipidology updates |

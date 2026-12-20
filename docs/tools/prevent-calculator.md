@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "PREVENT Calculator"
-seo_title: "AHA PREVENT Risk Calculator: 10- and 30-Year CVD Risk"
+seo_title: "AHA PREVENT Risk Calculator: 10- and 30-Year ASCVD and CVD Risk"
 description: "About the AHA PREVENT equations for 10-year and 30-year cardiovascular risk: required inputs and the risk categories used in the 2026 ACC/AHA guideline."
 parent: Tools
 nav_order: 3
-version: "1.0.0"
-last_updated: "2026-04-03"
+version: "1.1.0"
+last_updated: "2026-12-20"
 ---
 
 # AHA PREVENT Risk Calculator
 
-The Sandusky Dyslipidemia Model uses the official American Heart Association (AHA) PREVENT calculator for estimating 10-year and 30-year total cardiovascular disease (CVD) risk, including ASCVD and heart failure components.
+The Sandusky Dyslipidemia Model uses the official American Heart Association (AHA) PREVENT calculator for estimating 10-year and 30-year risk. Lipid-lowering decisions use the atherosclerotic cardiovascular disease estimate (PREVENT-ASCVD); blood pressure decisions use the total cardiovascular disease estimate (PREVENT-CVD).
 
 {: .note }
 > **Citation:** Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. *Circulation*. 2024;149(6):e430–e449.
@@ -30,8 +30,7 @@ The PREVENT (Predicting Risk of CVD EVENTs) equations were developed and validat
 
 Key features of the PREVENT equations:
 
-- Estimates **10-year and 30-year total CVD risk** (ASCVD + heart failure combined)
-- Also provides ASCVD-specific and HF-specific risk estimates
+- Provides separate 10-year and 30-year estimates for **ASCVD** (PREVENT-ASCVD), **total CVD**, which adds heart failure (PREVENT-CVD), and **heart failure** (PREVENT-HF)
 - Incorporates **eGFR** and **BMI** as predictors — better accounting for CKD and obesity
 - Validated in diverse U.S. populations
 - Does **not** require race/ethnicity as an input (unlike the PCE)
@@ -56,12 +55,14 @@ Key features of the PREVENT equations:
 
 ## Risk Categories (2026 ACC/AHA Guidelines)
 
-| 10-Year Total CVD Risk | Category | Implication |
+| 10-Year PREVENT-ASCVD Risk | Category | Implication |
 |:-----------------------|:---------|:------------|
-| < 3% | **Low** | Lifestyle modification; pharmacotherapy generally not indicated |
+| < 3% | **Low** | Lifestyle modification; lipid-lowering therapy may be considered if LDL-C is 160 to 189 mg/dL or 30-year PREVENT-ASCVD risk is 10% or higher |
 | 3% to < 5% | **Borderline** | Evaluate risk enhancers; shared decision-making for statin therapy |
 | 5% to < 10% | **Intermediate** | Moderate-to-high intensity statin indicated; evaluate risk enhancers |
 | ≥ 10% | **High** | High-intensity statin; aggressive lipid lowering |
+
+These categories apply to adults aged 30 to 79 years without known ASCVD or subclinical atherosclerosis and with LDL-C of 70 to 189 mg/dL [3]. In adults aged 30 to 59 years with 10-year PREVENT-ASCVD risk below 3%, estimating 30-year risk is reasonable. A low estimate should not delay action in some patients; see [04 — Risk Stratification, Section 3.4]({% link clinical/04-risk-stratification.md %}#34-when-a-low-estimate-must-not-delay-action).
 
 {: .warning }
 > The PREVENT calculator estimates **population-level** risk. Final risk category assignment at The Sandusky Dyslipidemia Model integrates the PREVENT score with risk enhancers, ApoB, Lp(a), and CAC scoring per [04 — Risk Stratification]({% link clinical/04-risk-stratification.md %}).
@@ -70,3 +71,4 @@ Key features of the PREVENT equations:
 
 1. Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. *Circulation*. 2024;149(6):e430–e449.
 2. 2026 ACC/AHA/Multisociety Guideline on the Management of Dyslipidemia. *J Am Coll Cardiol*. 2026.
+3. Khera A, Johnson HM, Shaw LJ, et al. 2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease. *J Am Coll Cardiol*. 2026;88(23S1):e3873–e3972. doi:10.1016/j.jacc.2026.08.038.

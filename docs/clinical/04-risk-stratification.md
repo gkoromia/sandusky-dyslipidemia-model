@@ -5,8 +5,8 @@ seo_title: "Cardiovascular Risk Stratification: PREVENT, ApoB, Lp(a) and CAC"
 description: "A stepwise approach to cardiovascular risk: established ASCVD, the AHA PREVENT equations, risk enhancers, ApoB, lipoprotein(a) and coronary artery calcium scoring."
 parent: Clinical
 nav_order: 4
-version: "1.1.0"
-last_updated: "2026-11-16"
+version: "1.2.0"
+last_updated: "2026-12-20"
 ---
 
 # 04 — Risk Stratification
@@ -46,7 +46,13 @@ Before calculating risk, determine whether the patient has **established atheros
 
 ## 3.0 Step 2 — AHA PREVENT Risk Calculation
 
-For patients **without** established ASCVD, calculate 10-year and 30-year total cardiovascular disease (CVD) risk using the AHA Predicting Risk of cardiovascular disease EVENTs (PREVENT) equations [1].
+For patients **without** established ASCVD, calculate risk with the AHA Predicting Risk of cardiovascular disease EVENTs (PREVENT) equations in adults aged 30 to 79 years [1, 14]. Use the equation that matches the decision:
+
+| Equation | Outcome | Use |
+|:---------|:--------|:----|
+| PREVENT-ASCVD | Myocardial infarction, fatal CHD, stroke | Lipid-lowering therapy (this page) |
+| PREVENT-CVD | ASCVD plus heart failure | Blood pressure therapy (threshold 7.5% for stage 1 hypertension); SGLT2 inhibitor or GLP-1 based therapy where indicated |
+| PREVENT-HF | Heart failure | Evaluation for subclinical heart failure (10-year risk 5% or higher) |
 
 ### 3.1 PREVENT Calculator Inputs
 
@@ -73,17 +79,29 @@ The 2026 ACC/AHA guidelines [2] define the following risk categories based on 10
 
 | 10-Year Risk | Category | Treatment Implications |
 |:-------------|:---------|:----------------------|
-| < 3% | **Low** | Lifestyle modification; pharmacotherapy generally not indicated |
+| < 3% | **Low** | Lifestyle modification; lipid-lowering therapy may be considered if LDL-C is 160 to 189 mg/dL or 30-year PREVENT-ASCVD risk is 10% or higher |
 | 3% to < 5% | **Borderline** | Consider risk enhancers; shared decision-making for statin therapy |
 | 5% to < 10% | **Intermediate** | Moderate-to-high intensity statin indicated; evaluate risk enhancers |
 | ≥ 10% | **High** | High-intensity statin; treat as high risk |
 
 {: .note }
-> The PREVENT equations produce **total CVD risk** (ASCVD + heart failure), not ASCVD risk alone. The PREVENT model also provides ASCVD-specific and HF-specific estimates. Use the total CVD risk for primary risk categorization per the 2026 guidelines [2]. An interactive calculator is available at [Tools — PREVENT Calculator]({% link tools/index.md %}).
+> Categorize lipid decisions on **10-year PREVENT-ASCVD** risk, not total CVD risk [2, 14]. Record which equation and time horizon each estimate refers to. An interactive calculator is available at [Tools — PREVENT Calculator]({% link tools/index.md %}).
+
+These categories apply to adults aged 30 to 79 years without known ASCVD or subclinical atherosclerosis and with LDL-C of 70 to 189 mg/dL.
 
 ### 3.3 30-Year Risk
 
-For patients aged 30–59 years with low 10-year risk, the 30-year risk estimate provides additional context regarding lifetime exposure to atherogenic lipoproteins. Elevated 30-year risk (≥ 39%) may support earlier initiation of lifestyle modification and consideration of pharmacotherapy [1].
+In adults aged 30 to 59 years with low (< 3%) 10-year PREVENT-ASCVD risk, estimating 30-year PREVENT-ASCVD risk is reasonable. A 30-year risk of 10% or higher supports considering lipid-lowering therapy alongside lifestyle modification [14].
+
+### 3.4 When a Low Estimate Must Not Delay Action
+
+A low PREVENT-ASCVD or PREVENT-CVD estimate should not be used to delay or avoid health behavior optimization or pharmacotherapy (class 3: harm) in adults with any of the following [14]:
+
+- Coronary artery calcium
+- Hypertension (stage 1 or higher)
+- Persistent LDL-C of 190 mg/dL or higher
+- Persistent non-HDL-C above 220 mg/dL
+- Persistent ApoB above 140 mg/dL
 
 ## 4.0 Step 3 — Evaluate Risk Enhancers
 
@@ -94,22 +112,29 @@ For patients in the **borderline** (3–4.9%) or **intermediate** (5–9.9%) ris
 | # | Risk Enhancer | Notes |
 |:--|:--------------|:------|
 | 4.1.1 | Family history of premature ASCVD | Male first-degree relative < 55 years; female < 65 years |
-| 4.1.2 | Persistently elevated LDL-C ≥ 160 mg/dL | Despite lifestyle measures |
-| 4.1.3 | Metabolic syndrome | ≥ 3 of: waist circumference, elevated TG, low HDL-C, elevated BP, elevated fasting glucose |
-| 4.1.4 | Chronic kidney disease | eGFR 15–59 mL/min/1.73 m² (not on dialysis) |
-| 4.1.5 | Chronic inflammatory conditions | Rheumatoid arthritis, systemic lupus erythematosus, psoriasis, HIV |
+| 4.1.2 | Persistently elevated LDL-C 160–189 mg/dL or non-HDL-C 190–219 mg/dL | Despite lifestyle measures |
+| 4.1.3 | Metabolic syndrome † | ≥ 3 of: waist circumference, elevated TG, low HDL-C, elevated BP, elevated fasting glucose |
+| 4.1.4 | Chronic kidney disease † | eGFR 15–59 mL/min/1.73 m² (not on dialysis); eGFR is also a PREVENT input |
+| 4.1.5 | Chronic inflammatory conditions | Rheumatoid arthritis, systemic lupus erythematosus, advanced psoriasis, inflammatory bowel disease, HIV. For HIV see the note below |
 | 4.1.6 | History of premature menopause | < 40 years |
-| 4.1.7 | Pregnancy-associated conditions | Preeclampsia, pregnancy-associated hypertension |
-| 4.1.8 | South Asian ancestry | Well-established excess ASCVD risk [3] |
-| 4.1.9 | Elevated lipoprotein(a) | ≥ 125 nmol/L (see [Section 6.0](#60-lipoprotein-a-assessment)) |
-| 4.1.10 | Elevated apolipoprotein B | Discordant with LDL-C (see [Section 5.0](#50-apolipoprotein-b-apob-assessment)) |
-| 4.1.11 | Ankle-brachial index < 0.9 | Subclinical PAD |
-| 4.1.12 | Elevated high-sensitivity troponin | If available, persistently elevated |
+| 4.1.7 | Reproductive and pregnancy-associated conditions | Preeclampsia, pregnancy-associated hypertension, gestational diabetes, preterm delivery, polyendocrine metabolic ovary syndrome (formerly PCOS) |
+| 4.1.8 | High-risk ancestry | South Asian or Filipino [3, 14] |
+| 4.1.9 | Elevated lipoprotein(a) | ≥ 125 nmol/L or ≥ 50 mg/dL (see [Section 6.0](#60-lipoprotein-a-assessment)) |
+| 4.1.10 | Elevated apolipoprotein B | ≥ 120 mg/dL (see [Section 5.0](#50-apolipoprotein-b-apob-assessment) for discordance) |
+| 4.1.11 | Ankle-brachial index < 0.9 † | Subclinical PAD |
+| 4.1.12 | Elevated high-sensitivity troponin † | If available, persistently elevated |
+| 4.1.13 | Elevated high-sensitivity C-reactive protein | ≥ 2 mg/L on more than one occasion, if measured |
+| 4.1.14 | Persistently elevated triglycerides | ≥ 150 mg/dL fasting or ≥ 175 mg/dL nonfasting |
+| 4.1.15 | Vasculogenic erectile dysfunction | Male-specific risk marker |
+
+† Not listed in the risk enhancer table of the 2026 primary prevention guideline [14]; used by this clinic.
+
+**HIV:** Statin therapy is recommended for people living with HIV aged 40 to 75 years on stable antiretroviral therapy (class 1). Below age 40 with borderline 10-year risk, HIV may be considered a risk enhancer [14].
 
 ### 4.2 Clinical Action
 
 - **≥ 1 risk enhancer present:** Favors statin initiation in borderline/intermediate risk patients. Consider advanced testing (CAC scoring, ApoB, Lp(a)) to further refine risk.
-- **No risk enhancers:** Shared decision-making regarding statin therapy based on patient preferences and calculated risk.
+- **No risk enhancers:** Shared decision-making regarding statin therapy based on patient preferences and calculated risk. The absence of enhancers does not lower the calculated risk or justify deferring indicated therapy [14].
 
 ## 5.0 Apolipoprotein B (ApoB) Assessment
 
@@ -149,7 +174,7 @@ Lipoprotein(a) \[Lp(a)\] is a genetically determined, largely immutable risk fac
 ### 6.1 Measurement
 
 - **Preferred unit:** nmol/L (mass-independent, isoform-insensitive)
-- **Threshold for elevated risk:** ≥ 125 nmol/L
+- **Threshold for elevated risk:** ≥ 125 nmol/L (≥ 50 mg/dL if only a mass assay is available)
 - **When to measure:** All new patients at The Sandusky Dyslipidemia Model clinic (one-time measurement)
 - **Timing after ACS:** Lp(a) drawn during the index ACS admission may underestimate the steady-state concentration. In a meta-analysis of 16 studies (n = 1,396), mean Lp(a) relative to the initial post-ACS value was +2.5% at 24 hours (not significant), +44.0% at 7 to 14 days, +28.3% at 1 month, and +22.2% at 3 to 6 months; rises > 25 nmol/L occurred in 17% to 22% of patients by 3 to 6 months [13]. Repeat Lp(a) at 1 to 3 months if the index-ACS value is within approximately 25 nmol/L of a decision threshold (75 or 125 nmol/L). A value clearly above threshold does not require repeat. The 25 nmol/L window is an operational interpretation of "near a decision threshold" and is not specified in the source. Abstract-level evidence from heterogeneous observational cohorts.
 
@@ -172,7 +197,7 @@ In the absence of specific Lp(a)-lowering agents, the approach is to aggressivel
 - Maximize LDL-C lowering (statin + ezetimibe ± PCSK9i/inclisiran)
 - PCSK9 inhibitors reduce Lp(a) by approximately 20–30%, though this is not an FDA-approved indication [8]
 - Address all other modifiable ASCVD risk factors
-- Consider low-dose aspirin in higher-risk patients (shared decision-making)
+- Low-dose aspirin (75 to 100 mg daily) may be considered for selected adults over 40 years whose expected benefit exceeds bleeding risk (class 2b). Routine use for primary prevention is harmful above age 70 [14]
 
 ## 7.0 Coronary Artery Calcium (CAC) Scoring
 
@@ -185,15 +210,22 @@ CAC scoring is available in-house and provides a direct measure of coronary athe
 | Borderline risk (3–4.9%) with uncertainty about statin initiation | CAC can reclassify risk upward or downward |
 | Intermediate risk (5–9.9%) and patient hesitant about statin therapy | CAC = 0 may support deferral; CAC > 0 supports initiation |
 | Patient or provider uncertainty about therapy despite risk calculation | CAC provides tangible, visual risk communication |
+| Age 30–39 years with multiple traditional ASCVD risk factors and an uncertain decision | May be considered in selected adults (class 2b) [14] |
+| Age > 75 years with an uncertain decision | May be reasonable during shared decision-making (class 2b) [14] |
+| Diabetes or severe hypercholesterolemia, age 40–75 years | May be considered to guide intensification or adjunctive therapy, not whether to treat (class 2b) [14] |
+
+The strongest recommendation (class 1) is for adults aged 40 to 75 years at intermediate or selected borderline 10-year PREVENT-ASCVD risk when the decision to start or intensify therapy is uncertain. Coronary calcium found incidentally on noncardiac CT should be included in shared decision-making (class 1) [14].
 
 ### 7.2 When NOT to Order CAC
 
 | Scenario | Rationale |
 |:---------|:----------|
 | Established ASCVD | Already very high risk; CAC will not change management |
-| Already committed to high-intensity statin | Risk reclassification will not alter plan |
-| Age < 40 or > 75 years | Limited validation data at extremes of age |
+| Result would not change management | Avoid testing that cannot alter the plan |
+| Age < 30 years | Not recommended; prevalence of calcium is very low [14] |
 | Prior coronary stenting or CABG | Stents and surgical clips artifact the score |
+
+**Repeat testing:** After a score of 0 at ages 40 to 75 years, repeating in 3 to 7 years is reasonable if the result would change therapy (class 2a). Repeat testing is generally not recommended once the score is 100 or higher [14].
 
 ### 7.3 CAC Score Interpretation
 
@@ -215,7 +247,7 @@ A CAC score of 0 has strong negative predictive value for near-term ASCVD events
 If CAC = 0 but ApoB is elevated, the patient retains an atherogenic particle burden that warrants treatment despite the absence of detectable calcification. Therapy should be initiated or continued.
 
 {: .warning }
-> **De-risking with CAC = 0 does NOT apply to:** patients with established ASCVD, LDL-C ≥ 190 mg/dL, familial hypercholesterolemia, or diabetes with additional risk factors. These patients require treatment regardless of CAC score.
+> **De-risking with CAC = 0 does NOT apply to:** patients with established ASCVD, LDL-C ≥ 190 mg/dL, familial hypercholesterolemia, diabetes, current tobacco use, or a family history of premature ASCVD [14]. A score of 0 should not be used to defer therapy in these patients.
 
 ## 8.0 Advanced Lipid Fractionation — Labcorp NMR LipoProfile
 
@@ -294,14 +326,16 @@ After completing the steps above, the provider assigns a **final integrated risk
 
 | Final Risk Category | Criteria | LDL-C Target | ApoB Target |
 |:--------------------|:---------|:-------------|:------------|
-| **Low** | PREVENT < 3%, no enhancers, CAC = 0 + ApoB below target | < 130 mg/dL | < 100 mg/dL |
-| **Borderline** | PREVENT 3–4.9%, no enhancers | < 130 mg/dL | < 100 mg/dL |
-| **Intermediate** | PREVENT 5–9.9% or borderline with risk enhancers | < 100 mg/dL | < 90 mg/dL |
-| **High** | PREVENT ≥ 10%, DM with risk factors, LDL-C ≥ 190 mg/dL, CAC ≥ 300 | < 70 mg/dL | < 80 mg/dL |
+| **Low** | PREVENT-ASCVD < 3%, no enhancers, CAC = 0 + ApoB below target | < 130 mg/dL | < 100 mg/dL |
+| **Borderline** | PREVENT-ASCVD 3–4.9%, no enhancers | < 130 mg/dL | < 100 mg/dL |
+| **Intermediate** | PREVENT-ASCVD 5–9.9% or borderline with risk enhancers | < 100 mg/dL | < 90 mg/dL |
+| **High** | PREVENT-ASCVD ≥ 10%, DM with risk factors, LDL-C ≥ 190 mg/dL, CAC ≥ 300 | < 70 mg/dL | < 80 mg/dL |
 | **Very High** | Established ASCVD, recurrent events, multivessel CAD | < 55 mg/dL | < 65 mg/dL |
 
 {: .important }
 > Per the "lower is better" philosophy of this clinic, these targets represent **minimum thresholds**. If a patient tolerates therapy and ApoB remains above target despite LDL-C at goal, treatment intensification is warranted.
+
+Before assigning a Low category, check [Section 3.4](#34-when-a-low-estimate-must-not-delay-action).
 
 ## 12.0 Version History
 
@@ -309,6 +343,7 @@ After completing the steps above, the provider assigns a **final integrated risk
 |:--------|:-----|:------------|
 | 1.0.0 | 2026-03-30 | Initial release |
 | 1.1.0 | 2026-11-16 | Section 6.1: added repeat-testing guidance for Lp(a) drawn during ACS |
+| 1.2.0 | 2026-12-20 | Aligned with the 2026 ACC/AHA primary prevention guideline: PREVENT-ASCVD for lipid decisions, 30-year threshold, low-estimate override, risk enhancers, CAC indications and exclusions, aspirin |
 
 ---
 
@@ -327,3 +362,4 @@ After completing the steps above, the provider assigns a **final integrated risk
 11. Jeyarajah EJ, Cromwell WC, Otvos JD. Lipoprotein particle analysis by nuclear magnetic resonance spectroscopy. *Clin Lab Med*. 2006;26(4):847–870.
 12. Otvos JD, Mora S, Shalaurova I, et al. Clinical implications of discordance between low-density lipoprotein cholesterol and particle number. *J Clin Lipidol*. 2011;5(2):105–113.
 13. Shokravi A, et al. Temporal changes in lipoprotein(a) following acute coronary syndrome: a systematic review and meta-analysis. *Eur J Prev Cardiol*. 2026. doi:10.1093/eurjpc/zwag579.
+14. Khera A, Johnson HM, Shaw LJ, et al. 2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease. *J Am Coll Cardiol*. 2026;88(23S1):e3873–e3972. doi:10.1016/j.jacc.2026.08.038.
