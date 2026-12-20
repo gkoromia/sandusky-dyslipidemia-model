@@ -5,8 +5,8 @@ seo_title: "Risk Stratification Flowchart: PREVENT, Risk Enhancers and CAC"
 description: "Flowcharts for sorting patients into cardiovascular risk categories using ASCVD status, LDL-C, the PREVENT score, risk enhancers and the coronary calcium score."
 parent: Workflows
 nav_order: 2
-version: "1.1.0"
-last_updated: "2026-09-29"
+version: "1.2.0"
+last_updated: "2026-12-20"
 ---
 
 # Risk Stratification Flowchart
@@ -113,7 +113,7 @@ flowchart TD
 
     CACRESULT{CAC<br>Result?}
 
-    CACRESULT -->|CAC = 0| P5[Continue to Part 5:<br>ApoB Check]:::link
+    CACRESULT -->|CAC = 0| P5[Continue to Part 5:<br>De-Risking Check]:::link
     CACRESULT -->|CAC 1–99| UPINT[Reclassify<br>Upward]:::caution
     CACRESULT -->|CAC 100–299| HIGHMOD[High-Intensity<br>Statin]:::urgent
     CACRESULT -->|CAC ≥ 300| HIGHAGG[Aggressive<br>LDL-C Lowering<br>Per 2026 Guidelines]:::urgent
@@ -136,7 +136,11 @@ flowchart TD
     classDef admin fill:#5f6770,stroke:#454c53,color:#fff
     classDef link fill:#fff,stroke:#264653,stroke-width:2px,stroke-dasharray:5 4,color:#264653
 
-    CAC0[CAC = 0]:::entry --> APOBCHECK{ApoB Below<br>Target?}
+    CAC0[CAC = 0]:::entry --> EXCL{"ASCVD, LDL-C ≥ 190, FH,<br>diabetes, current tobacco<br>use, or family history<br>of premature ASCVD?"}
+
+    EXCL -->|Yes| NODEFER["Do Not Use CAC = 0<br>to Defer Therapy"]:::caution
+    EXCL -->|No| APOBCHECK{ApoB Below<br>Target?}
+    NODEFER --> FINALCAT
 
     APOBCHECK -->|Yes| DERISK[De-Risk:<br>Defer Statin<br>Lifestyle Focus]:::entry
     APOBCHECK -->|No| TREAT[ApoB Elevated:<br>Initiate Therapy<br>Despite CAC = 0]:::caution
@@ -188,3 +192,4 @@ flowchart TD
 |:--------|:-----|:------------|
 | 1.0.0 | 2026-03-30 | Initial release |
 | 1.1.0 | 2026-09-29 | Split into smaller charts so text renders at full size; fixed line breaks that printed as literal escape codes; accessible color palette and shared legend |
+| 1.2.0 | 2026-12-20 | Part 5: added the CAC = 0 exclusions from 04 — Risk Stratification, Section 7.4, ahead of the ApoB check |
