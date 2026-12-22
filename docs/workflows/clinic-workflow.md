@@ -5,8 +5,8 @@ seo_title: "Lipid Clinic Workflow: Referral to Follow-Up"
 description: "Flowcharts of the patient journey through a lipid clinic, from referral and scheduling to the initial visit, treatment plan and follow-up cycle."
 parent: Workflows
 nav_order: 1
-version: "1.1.0"
-last_updated: "2026-09-29"
+version: "1.2.0"
+last_updated: "2026-12-22"
 ---
 
 # Clinic Workflow — Master Flowchart
@@ -69,7 +69,7 @@ flowchart TD
     M --> N[PREVENT Risk<br>Calculation]:::assess
     N --> O{Risk Category<br>Assignment}
 
-    O -->|Low risk<br>CAC=0 + ApoB neg| P[Consider<br>De-risking]:::entry
+    O -->|"Low risk, CAC=0 + ApoB neg,<br>no exclusions"| P[Consider<br>De-risking]:::entry
     O -->|Borderline/<br>Intermediate| Q[Evaluate Risk<br>Enhancers]:::caution
     O -->|High/Very High<br>or ASCVD| R[Aggressive<br>Treatment]:::urgent
 
@@ -152,3 +152,4 @@ The following specialty pathways branch from the master workflow at specific dec
 |:--------|:-----|:------------|
 | 1.0.0 | 2026-03-30 | Initial release |
 | 1.1.0 | 2026-09-29 | Split into smaller charts so text renders at full size; fixed line breaks that printed as literal escape codes; accessible color palette and shared legend |
+| 1.2.0 | 2026-12-22 | De-risking branch now requires no CAC = 0 exclusions (see 04 — Risk Stratification, Section 7.4) |

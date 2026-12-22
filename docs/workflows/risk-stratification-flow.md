@@ -162,7 +162,16 @@ flowchart TD
     classDef admin fill:#5f6770,stroke:#454c53,color:#fff
     classDef link fill:#fff,stroke:#264653,stroke-width:2px,stroke-dasharray:5 4,color:#264653
 
-    LOW[Low Risk<br>PREVENT &lt; 3%]:::entry --> LPA2["Measure Lp(a)<br>if not done"]:::assess
+    LOW["Low Risk<br>PREVENT-ASCVD &lt; 3%"]:::entry --> OVERRIDE{"CAC present, hypertension,<br>non-HDL-C &gt; 220, or<br>ApoB &gt; 140?"}
+
+    OVERRIDE -->|Yes| NODELAY["Do Not Delay Action<br>Behavior Change +<br>Pharmacotherapy"]:::caution
+    NODELAY --> FINALCAT[Assign Final<br>Risk Category]:::treat
+    FINALCAT --> TX["Proceed to<br>Treatment Pathway<br>(document 05)"]:::treat
+
+    OVERRIDE -->|No| LDLCHK{"LDL-C 160–189 or<br>30-year risk ≥ 10%<br>(age 30–59)?"}
+    LDLCHK -->|Yes| CONSIDER["Consider Lipid-Lowering<br>Therapy: Shared<br>Decision Making"]:::assess
+    CONSIDER --> FINALCAT
+    LDLCHK -->|No| LPA2["Measure Lp(a)<br>if not done"]:::assess
     LPA2 --> LPARESULT{"Lp(a)<br>≥ 125 nmol/L?"}
     LPARESULT -->|Yes| ENH[Go to Part 3:<br>Evaluate Risk Enhancers]:::link
     LPARESULT -->|No| LOWFINAL[Confirmed Low Risk<br>Lifestyle Modification]:::entry
@@ -177,6 +186,7 @@ flowchart TD
 |:-----|:---------------------------|
 | Established ASCVD check | [04 — Risk Stratification, Section 2.0]({% link clinical/04-risk-stratification.md %}#20-step-1--identify-established-ascvd) |
 | PREVENT calculation | [04 — Risk Stratification, Section 3.0]({% link clinical/04-risk-stratification.md %}#30-step-2--aha-prevent-risk-calculation) |
+| Low estimate must not delay action | [04 — Risk Stratification, Section 3.4]({% link clinical/04-risk-stratification.md %}#34-when-a-low-estimate-must-not-delay-action) |
 | Risk enhancers | [04 — Risk Stratification, Section 4.0]({% link clinical/04-risk-stratification.md %}#40-step-3--evaluate-risk-enhancers) |
 | ApoB assessment | [04 — Risk Stratification, Section 5.0]({% link clinical/04-risk-stratification.md %}#50-apolipoprotein-b-apob-assessment) |
 | Lp(a) assessment | [04 — Risk Stratification, Section 6.0]({% link clinical/04-risk-stratification.md %}#60-lipoprotein-a-assessment) |
@@ -192,4 +202,4 @@ flowchart TD
 |:--------|:-----|:------------|
 | 1.0.0 | 2026-03-30 | Initial release |
 | 1.1.0 | 2026-09-29 | Split into smaller charts so text renders at full size; fixed line breaks that printed as literal escape codes; accessible color palette and shared legend |
-| 1.2.0 | 2026-12-20 | Part 5: added the CAC = 0 exclusions from 04 — Risk Stratification, Section 7.4, ahead of the ApoB check |
+| 1.2.0 | 2026-12-20 | Part 5: added the CAC = 0 exclusions from 04 — Risk Stratification, Section 7.4, ahead of the ApoB check. Part 6: added the low-estimate override (Section 3.4) and the LDL-C 160–189 and 30-year risk checks before confirming low risk |
