@@ -3,8 +3,8 @@ layout: default
 title: Version History
 description: "Release history of The Sandusky Dyslipidemia Model site, newest first."
 nav_order: 9
-version: "1.0.16"
-last_updated: "2026-12-22"
+version: "1.0.17"
+last_updated: "2026-12-27"
 ---
 
 # Version History
@@ -14,6 +14,7 @@ Release history of The Sandusky Dyslipidemia Model site, newest first. Each rele
 
 | Version | Date       | Description     |
 | :------ | :--------- | :-------------- |
+| 1.0.17  | 2026-12-27 | Latest in Lipidology updates |
 | 1.0.16  | 2026-12-22 | Risk Stratification Flow Part 6 and Clinic Workflow de-risking branch aligned with Risk Stratification page 04 |
 | 1.0.15  | 2026-12-20 | Latest in Lipidology updates; Risk Stratification, its flowchart, PREVENT Calculator and Glossary aligned with the 2026 ACC/AHA primary prevention guideline |
 | 1.0.14  | 2026-11-16 | Latest in Lipidology updates |
